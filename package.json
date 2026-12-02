@@ -48,7 +48,7 @@
     "@commitlint/config-conventional": "21.2.4",
     "@playwright/test": "1.65.1",
     "@testing-library/dom": "10.4.2",
-    "@testing-library/jest-dom": "7.0.1",
+    "@testing-library/jest-dom": "8.0.0",
     "@types/node": "24.19.2",
     "@types/react": "18.3.31",
     "@types/react-dom": "18.3.7",
