@@ -28,12 +28,14 @@ const encodeSpecialCharacters = (str: string, encode = true) => {
 
 type Attributes = { [key: string]: string | number | boolean };
 
-const generateElementAttributesAsString = (attributes: Attributes) =>
+const generateElementAttributesAsString = (attributes: Attributes, encode = true) =>
   Object.keys(attributes)
     .filter((key) => !isAttributeOmitted(key, attributes[key]))
     .reduce((str, key) => {
       const attr =
-        typeof attributes[key] !== 'undefined' ? `${key}="${attributes[key]}"` : `${key}`;
+        typeof attributes[key] !== 'undefined'
+          ? `${key}="${encodeSpecialCharacters(attributes[key] as string, encode)}"`
+          : `${key}`;
       return str ? `${str} ${attr}` : attr;
     }, '');
 
@@ -43,7 +45,7 @@ const generateTitleAsString = (
   attributes: Attributes,
   encode: boolean
 ) => {
-  const attributeString = generateElementAttributesAsString(attributes);
+  const attributeString = generateElementAttributesAsString(attributes, encode);
   const flattenedTitle = flattenArray(title);
   return attributeString
     ? `<${type} ${HELMET_ATTRIBUTE}="true" ${attributeString}>${encodeSpecialCharacters(
@@ -138,7 +140,7 @@ const getMethodsForTag = (type: string, tags: any, encode = true) => {
     case ATTRIBUTE_NAMES.HTML:
       return {
         toComponent: () => convertElementAttributesToReactProps(tags),
-        toString: () => generateElementAttributesAsString(tags),
+        toString: () => generateElementAttributesAsString(tags, encode),
       };
     default:
       return {

@@ -62,5 +62,15 @@ describe('server', () => {
         'spellCheck="false" data-menu-open="false" data-count="0"'
       );
     });
+
+    it('encodes special characters in attribute values', () => {
+      const head = renderContext(
+        <Helmet bodyAttributes={{ class: 'x" onclick="alert(1)', 'data-note': "<a & 'b'>" }} />
+      );
+
+      expect(head.bodyAttributes.toString()).toBe(
+        'class="x&quot; onclick=&quot;alert(1)" data-note="&lt;a &amp; &#x27;b&#x27;&gt;"'
+      );
+    });
   });
 });

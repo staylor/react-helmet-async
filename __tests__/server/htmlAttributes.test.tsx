@@ -50,6 +50,20 @@ describe('server', () => {
       expect(head.htmlAttributes.toString).toBeDefined();
       expect(head.htmlAttributes.toString()).toMatchSnapshot();
     });
+
+    it('encodes special characters in attribute values', () => {
+      const head = renderContext(<Helmet htmlAttributes={{ lang: 'en" onclick="alert(1)' }} />);
+
+      expect(head.htmlAttributes.toString()).toBe('lang="en&quot; onclick=&quot;alert(1)"');
+    });
+
+    it('does not encode attribute values when encoding is turned off', () => {
+      const head = renderContext(
+        <Helmet encodeSpecialCharacters={false} htmlAttributes={{ lang: 'en & ga' }} />
+      );
+
+      expect(head.htmlAttributes.toString()).toBe('lang="en & ga"');
+    });
   });
 
   describe('Declarative API', () => {
