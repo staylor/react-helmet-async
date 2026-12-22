@@ -45,6 +45,16 @@ describe('server', () => {
       expect(head.title.toString()).toMatchSnapshot();
     });
 
+    it('encodes special characters in title attribute values', () => {
+      const head = renderContext(
+        <Helmet title="Example" titleAttributes={{ lang: 'en" onclick="alert(1)' }} />
+      );
+
+      expect(head.title.toString()).toBe(
+        '<title data-rh="true" lang="en&quot; onclick=&quot;alert(1)">Example</title>'
+      );
+    });
+
     it('renders title as React component', () => {
       const head = renderContext(<Helmet title="Dangerous <script> include" />);
 
