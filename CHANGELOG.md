@@ -4,6 +4,10 @@ All notable changes to this project are documented in this file. The format is b
 
 ## [Unreleased]
 
+### Fixed
+
+- On React 19, boolean values in `htmlAttributes` and `bodyAttributes` are written as strings for `aria-*`, `data-*`, `contenteditable`, `draggable` and `spellcheck` attributes, matching React 16–18. They were removed when false and set to an empty string when true.
+
 ## [3.2.0] - 2026-11-24
 
 ### Changed
