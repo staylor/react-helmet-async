@@ -3,7 +3,7 @@ import React, { Component } from 'react';
 import { isDocument } from './HelmetData';
 import { TAG_NAMES, HTML_TAG_MAP, REACT_TAG_MAP } from './constants';
 import type { Attributes, HelmetProps } from './types';
-import { reducePropsToState } from './utils';
+import { isAttributeOmitted, reducePropsToState } from './utils';
 
 // Module-level registry of all mounted React19Dispatcher instances, in mount
 // order, so later instances count as inner ones as on React 16–18. Every
@@ -62,9 +62,10 @@ const applyAttributes = (tagName: string, attributes: { [key: string]: any }) =>
   // Set new attributes
   for (const key of nextKeys) {
     const value = attributes[key];
-    if (value === undefined || value === null || value === false) {
+    // Attributes that accept false as a string also accept true as a string.
+    if (value === undefined || isAttributeOmitted(key, value)) {
       el.removeAttribute(key);
-    } else if (value === true) {
+    } else if (value === true && isAttributeOmitted(key, false)) {
       el.setAttribute(key, '');
     } else {
       el.setAttribute(key, String(value));
